@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Udit Sudhakar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070b14;
+  --panel:#0e1424;
+  --accent:#00f5d4;
+  --accent2:#ffb703;
+  --text:#eaeef5;
+  --muted:#9aa4b2;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Unbounded', cursive;
+  background:
+    linear-gradient(135deg, #0a0f1f, transparent 60%),
+    radial-gradient(circle at bottom right, #003f3a, transparent 50%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+header{
+  padding:20px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:24px;
+  letter-spacing:3px;
+  color:var(--accent);
+}
+
+.social a{
+  margin-left:18px;
+  font-size:22px;
+  text-decoration:none;
+  color:var(--text);
+}
+
+nav{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  padding:0 30px;
+}
+
+.tab{
+  background:linear-gradient(180deg, rgba(255,255,255,0.06), transparent);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:16px;
+  text-align:center;
+  border-radius:16px;
+  cursor:pointer;
+}
+
+section{
+  display:none;
+  padding:30px;
+}
+
+section.active{
+  display:block;
+}
+
+h2{
+  color:var(--accent);
+  margin-bottom:15px;
+}
+
+p{
+  font-size:14px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+input, textarea{
+  width:100%;
+  margin-top:12px;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:#060a18;
+  color:white;
+  font-family:'Fira Code', monospace;
+}
+
+textarea{ resize:none; }
+
+button{
+  margin-top:15px;
+  padding:10px 22px;
+  border-radius:25px;
+  border:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  font-weight:600;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">UDIT</div>
+  <div class="social">
+    <a href="https://www.facebook.com/udit.sudhakar" target="_blank">📘</a>
+    <a href="https://www.instagram.com/udit_sudhakar/" target="_blank">📸</a>
+  </div>
+</header>
+
+<nav>
+  <div class="tab" onclick="openTab('home')">Home</div>
+  <div class="tab" onclick="openTab('hack')">Hacking</div>
+  <div class="tab" onclick="openTab('shop')">Shopping</div>
+  <div class="tab" onclick="openTab('contact')">Contact Us</div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2>Introduction</h2>
+  <p>
+My name is Udit Sudhakar, and I am currently pursuing a Bachelor of Science (BSc) degree in Computer Science. I live in Arjunda, a small yet vibrant town in the Balod district of Chhattisgarh. At 20 years old, I find myself at an exciting stage of life where learning, growth, and exploration shape my journey.  
+<br><br>
+Ever since I was young, I have been fascinated by technology and its endless possibilities. This curiosity led me to choose Computer Science as my field of study. I enjoy delving into various aspects of programming, problem-solving, and computational thinking. One of my key interests lies in developing skills—whether it's improving my coding abilities, enhancing logical thinking, or gaining expertise in new technologies. Additionally, data analysis has caught my attention, as it allows me to uncover meaningful insights from raw data, making informed decisions, and understanding trends.  
+<br><br>
+Living in a place like Arjunda has given me a unique perspective on both rural and urban life. It has taught me the importance of adaptability, resourcefulness, and the value of community. While my town may not be a major tech hub, I firmly believe that passion and dedication can bridge any gap. With the vast availability of online resources, I am constantly exploring new subjects and expanding my knowledge beyond the traditional curriculum.  
+<br><br>
+Aside from academics, I have a strong desire to keep learning and improving in different areas. Whether it's working on personal projects, reading about the latest technological advancements, or analyzing data to solve problems, I am always seeking new challenges. I believe that knowledge is not just about memorizing facts but about applying what we learn to real-world situations.  
+<br><br>
+In the future, I aspire to integrate my skills in computer science and data analysis into something meaningful. Whether it's working on software development, artificial intelligence, or data-driven decision-making, I want to contribute to the ever-evolving world of technology. I also dream of working on innovative projects that have a real impact on society, making life easier and more efficient through technology.  
+<br><br>
+Overall, I consider myself a curious and driven individual, always eager to learn, adapt, and grow. Life is a continuous journey, and I look forward to embracing every challenge and opportunity that comes my way.
+  </p>
+</section>
+
+<!-- HACKING -->
+<section id="hack">
+  <h2>Hacking Area</h2>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="checkPassword()">Enter</button>
+</section>
+
+<!-- SHOPPING -->
+<section id="shop">
+  <h2>Shopping</h2>
+  <button onclick="window.open('https://linktr.ee/protonpanda','_blank')">Shop Now</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <input type="text" id="name" placeholder="Your Name">
+  <textarea id="msg" rows="4" placeholder="Your Message"></textarea>
+  <button onclick="sendMail()">Send</button>
+</section>
+
+<script>
+function openTab(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function checkPassword(){
+  if(document.getElementById('pass').value==="Udit"){
+    window.open("about:blank","_blank");
+  }else{
+    alert("Wrong Password");
+  }
+}
+
+function sendMail(){
+  const n=document.getElementById('name').value;
+  const m=document.getElementById('msg').value;
+  window.location.href=`mailto:Uditsudhakar1234@gmail.com?subject=Query from ${n}&body=${encodeURIComponent(m)}`;
+}
+</script>
+
+</body>
+</html>
